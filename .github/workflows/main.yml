@@ -17,6 +17,12 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Extract Android source
+        run: |
+          unzip -o ORBIS_Android_Build_Source.zip -x '.github/workflows/*' -d .
+          test -f settings.gradle
+          test -f app/build.gradle
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
